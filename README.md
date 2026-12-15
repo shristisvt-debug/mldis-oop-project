@@ -96,6 +96,7 @@ Records of Rahul Sen: 1
 
 ## Project structure
 
+
 ```
 src/         Java source files (one file per class)
 docs/        Class diagram
