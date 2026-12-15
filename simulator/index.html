@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MLDIS Simulator</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1b2333;--mu:#5b6578;--bd:#d5dae6;--ac:#1f3864;--ac2:#2f5496;--ok:#1a7f4b;--wr:#b3261e;--code:#0f172a;--codetx:#c7f5d0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141d;--card:#1a2030;--tx:#e8ecf5;--mu:#9aa5bd;--bd:#2b3449;--ac:#8fb0ee;--ac2:#6f95dd;--ok:#4cc38a;--wr:#ff8a80;--code:#0a0d14;--codetx:#c7f5d0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10141d;--card:#1a2030;--tx:#e8ecf5;--mu:#9aa5bd;--bd:#2b3449;--ac:#8fb0ee;--ac2:#6f95dd;--ok:#4cc38a;--wr:#ff8a80;--code:#0a0d14;--codetx:#c7f5d0;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{padding:14px 16px;border-bottom:1px solid var(--bd);background:var(--card)}
+h1{margin:0;font-size:18px;color:var(--ac)}header p{margin:2px 0 0;color:var(--mu);font-size:13px}
+main{max-width:1100px;margin:0 auto;padding:12px;display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:900px){main{grid-template-columns:1.1fr .9fr}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px}
+.card h2{margin:0 0 8px;font-size:15px;color:var(--ac2)}
+.step{display:inline-block;background:var(--ac);color:var(--bg);border-radius:50%;width:20px;height:20px;text-align:center;font-size:12px;line-height:20px;margin-right:6px}
+label{display:block;font-size:12px;color:var(--mu);margin:6px 0 2px}
+input,select,button{font:inherit;padding:7px 9px;border:1px solid var(--bd);border-radius:7px;background:var(--bg);color:var(--tx)}
+input,select{width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:110px}
+button{background:var(--ac);color:var(--bg);border:0;cursor:pointer;font-weight:600;margin-top:8px}
+button.sec{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;border-bottom:1px dashed var(--bd);font-size:14px}
+.item:last-child{border:0}.item span.t{color:var(--mu);font-size:12px}
+.item input[type=number]{width:70px}.item input[type=checkbox]{width:auto}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border-bottom:1px solid var(--bd);padding:5px 6px;text-align:left}th{color:var(--mu);font-weight:600}
+.low{color:var(--wr);font-weight:700}.okk{color:var(--ok);font-weight:700}
+#log{background:var(--code);color:var(--codetx);font:12.5px/1.5 ui-monospace,Consolas,monospace;padding:10px;border-radius:8px;height:300px;overflow:auto;white-space:pre-wrap}
+#bill{background:var(--code);color:var(--codetx);font:12.5px/1.5 ui-monospace,Consolas,monospace;padding:10px;border-radius:8px;white-space:pre;overflow-x:auto;margin-top:8px;display:none}
+.hint{font-size:12px;color:var(--mu);margin-top:6px}
+.cls{font-size:11px;color:var(--mu);font-family:ui-monospace,Consolas,monospace}
+</style>
+</head>
+<body>
+<header><h1>MediLab &amp; Drug Store Information System: Simulator</h1>
+<p>Follow steps 1 to 5. Every action calls the same classes and methods as the Java prototype (shown in grey).</p></header>
+<main>
+<div>
+ <section class="card"><h2>Staff <span class="cls">User.login(); performDuty()</span></h2>
+  <div class="row"><div><label>Username</label><input id="lu" value="arun"></div><div><label>Password</label><input id="lp" type="password" value="doc123"></div></div>
+  <div class="row"><button id="bLogin" class="sec">Login</button><button id="bDuty" class="sec">performDuty() for all staff</button></div>
+  <div class="hint">Demo accounts: anita / admin123, arun / doc123, sumit / lab123, ritu / ph123</div></section>
+
+ <section class="card"><h2><span class="step">1</span>Registration <span class="cls">patient.register(); createRecord()</span></h2>
+  <div class="row"><div><label>Patient name</label><input id="pname" value="Rahul Sen"></div><div><label>Age</label><input id="page" type="number" value="34" min="0" max="120"></div></div>
+  <div class="row"><div><label>Gender</label><select id="pgen"><option>Male</option><option>Female</option><option>Other</option></select></div><div><label>Contact</label><input id="pcon" value="9830012345"></div></div>
+  <button id="bReg">Register patient</button><div class="hint" id="regInfo"></div></section>
+
+ <section class="card"><h2><span class="step">2</span>Doctor <span class="cls">recordDiagnosis(); prescribeTest(); prescribeMedicine()</span></h2>
+  <div class="row"><div><label>Diagnosis</label><input id="dx" value="Viral fever"></div><div><label>Treatment</label><input id="tr" value="Rest and plenty of fluids"></div></div>
+  <label>Lab test</label><select id="test"></select>
+  <label>Medicines (only pharmacy stock can be prescribed)</label><div id="meds"></div>
+  <button id="bDoc" disabled>Save to medical record</button></section>
+
+ <section class="card"><h2><span class="step">3</span>Lab Technician <span class="cls">enterTestResult()</span></h2>
+  <label>Test result</label><input id="res" value="Hb 13.5 g/dl, WBC normal">
+  <button id="bLab" disabled>Enter test result</button></section>
+
+ <section class="card"><h2><span class="step">4</span>Pharmacist <span class="cls">issueMedicines()</span></h2>
+  <button id="bPh" disabled>Issue prescribed medicines</button></section>
+
+ <section class="card"><h2><span class="step">5</span>Billing <span class="cls">new Bill(...); calculateTotal()</span></h2>
+  <div class="row"><div><label>Discount % (Administrator.setDiscount)</label><input id="disc" type="number" value="10" min="0" max="100"></div>
+  <div><label>Tax % (Administrator.setTax)</label><input id="tax" type="number" value="5" min="0" max="100"></div></div>
+  <div class="row"><button id="bBill" disabled>Generate bill</button><button id="bDup" class="sec" disabled>Duplicate bill</button></div>
+  <div id="bill"></div></section>
+</div>
+<div>
+ <section class="card"><h2>Pharmacy stock <span class="cls">Pharmacist.stock</span></h2>
+  <div class="scroll"><table><thead><tr><th>Medicine</th><th>Price</th><th>Stock</th><th>Status</th></tr></thead><tbody id="stock"></tbody></table></div></section>
+ <section class="card" style="margin-top:12px"><h2>Program output</h2><div id="log"></div>
+  <div class="row"><button id="bReset" class="sec">Reset simulation</button></div></section>
+</div>
+</main>
+<script>
+class User{constructor(id,name,un,pw,role){this._id=id;this._name=name;this._un=un;this._pw=pw;this._role=role}
+ login(u,p){return this._un===u&&this._pw===p}get name(){return this._name}get role(){return this._role}}
+class Administrator extends User{constructor(...a){super(...a.slice(0,4),"Administrator")}performDuty(){return "manages accounts, discount and tax"}}
+class Doctor extends User{constructor(...a){super(...a,"Doctor")}performDuty(){return "examines patients and prescribes tests and medicines"}}
+class LabTechnician extends User{constructor(...a){super(...a,"Lab Technician")}performDuty(){return "performs tests and enters results"}}
+class Pharmacist extends User{constructor(...a){super(...a,"Pharmacist");this.stock=[]}performDuty(){return "issues prescribed medicines"}}
+class MedicalRecord{constructor(id){this.id=id;this.dx="-";this.tr="-";this.test=null;this.testCharge=0;this.result="-";this.meds=new Map();this.medCharge=0}}
+class Patient{constructor(id,n,a,g,c){this.id=id;this.name=n;this.age=a;this.gender=g;this.contact=c;this.records=[]}createRecord(){const r=new MedicalRecord(this.id*10+this.records.length+1);this.records.push(r);return r}}
+let billNo=1000;
+class Bill{constructor(p,r,d,t){this.p=p;this.r=r;this.d=d;this.t=t;this.no=++billNo;this.sub=r.testCharge+r.medCharge;this.total=this.sub*(1-d/100)*(1+t/100)}
+ text(dup){return "---------- "+(dup?"DUPLICATE ":"")+"BILL #"+this.no+" ----------\nPatient: "+this.p.name+"\nTests: "+this.r.testCharge.toFixed(2)+"  Medicines: "+this.r.medCharge.toFixed(2)+"\nSubtotal: "+this.sub.toFixed(2)+"  Discount: "+this.d+"%  Tax: "+this.t+"%\nTOTAL PAYABLE: Rs. "+this.total.toFixed(2)}}
+let staff,admin,doctor,tech,pharm,tests,meds,patient,rec,bill;
+const $=id=>document.getElementById(id);
+const log=s=>{const l=$("log");l.textContent+=s+"\n";l.scrollTop=l.scrollHeight};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function init(){
+ admin=new Administrator(1,"Anita Roy","anita","admin123");doctor=new Doctor(2,"Dr. A. Mukherjee","arun","doc123");
+ tech=new LabTechnician(3,"Sumit Paul","sumit","lab123");pharm=new Pharmacist(4,"Ritu Das","ritu","ph123");staff=[admin,doctor,tech,pharm];
+ tests=[["Routine Blood",350],["Lipid Profile",600],["Thyroid Function",700],["Renal Function",650],["Chest X-Ray",500]];
+ meds=[{n:"Paracetamol 500mg",p:2.5,s:120},{n:"Amoxicillin 250mg",p:8,s:60},{n:"Cetirizine 10mg",p:3,s:40},{n:"Omeprazole 20mg",p:6,s:25}];
+ patient=rec=bill=null;
+ $("test").innerHTML=tests.map((t,i)=>`<option value="${i}">${esc(t[0])} (Rs. ${t[1]})</option>`).join("");
+ $("meds").innerHTML=meds.map((m,i)=>`<div class="item"><span>${esc(m.n)} <span class="t">Rs. ${m.p}/unit</span></span><input type="number" min="0" value="${i<2?[20,15][i]:0}" data-m="${i}" aria-label="Quantity of ${esc(m.n)}"></div>`).join("");
+ $("log").textContent="";$("bill").style.display="none";$("regInfo").textContent="";
+ ["bDoc","bLab","bPh","bBill","bDup"].forEach(b=>$(b).disabled=true);$("bReg").disabled=false;
+ renderStock();log("Simulation ready. Login (optional) and register a patient to begin.")}
+function renderStock(){$("stock").innerHTML=meds.map(m=>`<tr><td>${esc(m.n)}</td><td>${m.p}</td><td>${m.s}</td><td class="${m.s<=30?"low":"okk"}">${m.s<=30?"LOW":"OK"}</td></tr>`).join("")}
+$("bLogin").onclick=()=>{const u=$("lu").value,p=$("lp").value;const x=staff.find(s=>s.login(u,p));log(x?x.name+" ("+x.role+") login: success":"Login failed for username "+u)};
+$("bDuty").onclick=()=>{log("== performDuty() on every User (polymorphism) ==");staff.forEach(s=>log(s.role+": "+s.performDuty()))};
+$("bReg").onclick=()=>{const n=$("pname").value.trim(),a=+$("page").value;if(!n||!(a>=0)){$("regInfo").textContent="Please enter a valid name and age.";return}
+ patient=new Patient(Math.floor(Math.random()*400)+501,n,a,$("pgen").value,$("pcon").value.trim());rec=patient.createRecord();
+ $("regInfo").textContent="Registered with unique ID "+patient.id;log("Registered patient "+n+" (ID "+patient.id+", "+a+", "+patient.gender+", "+patient.contact+")");
+ $("bDoc").disabled=false;$("bReg").disabled=true};
+$("bDoc").onclick=()=>{
+ const sel=document.querySelectorAll("[data-m]");const chosen=[];let bad=false;
+ sel.forEach(i=>{const q=Math.floor(+i.value);if(q>0){const m=meds[+i.dataset.m];if(q>m.s){log("Cannot prescribe "+q+" x "+m.n+": only "+m.s+" in pharmacy");bad=true}else chosen.push([m,q])}});
+ if(bad)return;
+ rec.dx=$("dx").value;rec.tr=$("tr").value;log(doctor.name+" recorded diagnosis: "+rec.dx);
+ const t=tests[+$("test").value];rec.test=t[0];rec.testCharge=t[1];log(doctor.name+" prescribed test: "+t[0]);
+ chosen.forEach(([m,q])=>{rec.meds.set(m,q);rec.medCharge+=m.p*q;log(doctor.name+" prescribed "+q+" x "+m.n)});
+ $("bDoc").disabled=true;$("bLab").disabled=false;$("bPh").disabled=!chosen.length;$("bBill").disabled=false};
+$("bLab").onclick=()=>{rec.result=$("res").value;log(tech.name+" entered result for "+rec.test+": "+rec.result);$("bLab").disabled=true};
+$("bPh").onclick=()=>{rec.meds.forEach((q,m)=>{m.s-=q;log("Issued "+q+" x "+m.n+" (stock left: "+m.s+")")});renderStock();$("bPh").disabled=true};
+function makeBill(dup){const d=Math.min(100,Math.max(0,+$("disc").value||0)),t=Math.min(100,Math.max(0,+$("tax").value||0));
+ if(!dup)bill=new Bill(patient,rec,d,t);const b=$("bill");b.style.display="block";b.textContent=bill.text(dup);log(bill.text(dup));$("bDup").disabled=false}
+$("bBill").onclick=()=>makeBill(false);$("bDup").onclick=()=>makeBill(true);$("bReset").onclick=init;
+init();
+</script>
+</body>
+</html>
