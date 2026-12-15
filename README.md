@@ -92,7 +92,7 @@ Records of Rahul Sen: 1
 
 ## Simulator
 
-`simulator/index.html` is a browser version of the same flow. Open the file in any browser.
+Live demo: https://shristisvt-debug.github.io/mldis-oop-project/simulator/
 
 ## Project structure
 
